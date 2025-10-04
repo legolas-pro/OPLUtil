@@ -20,8 +20,10 @@
 #define __OPLPCTOOLS_BIGENDIAN__
 
 #include <QtGlobal>
+#include <OplPcTools/CompilerCompatibility.h>
 
 namespace OplPcTools {
+PACKED_START
 
 template<typename IntT>
 struct BigEndian
@@ -35,7 +37,7 @@ struct BigEndian
             value = (value << 8) | data[i];
         return value;
     }
-} __attribute__((packed));
+} PACKED_END;
 
 } // namespace OplPcTools
 

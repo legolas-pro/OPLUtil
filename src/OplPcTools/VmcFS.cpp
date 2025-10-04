@@ -60,6 +60,7 @@
 #include <QTimeZone>
 #include <OplPcTools/File.h>
 #include <OplPcTools/VmcFS.h>
+#include <OplPcTools/CompilerCompatibility.h>
 
 #define INVALID_CLUSTER_PTR static_cast<uint32_t>(-1)
 #define NULL_CLUSTER_PTR 0
@@ -67,6 +68,7 @@
 using namespace OplPcTools;
 
 namespace {
+PACKED_START
 
 const char * g_vmc_magic = "Sony PS2 Memory Card Format ";
 const char * g_vmc_version = "1.2.0.0";
@@ -102,7 +104,7 @@ struct VmcSuperblock final
     uint32_t unknown3;                 //          372    0x174
     uint32_t unknown4;                 //          376    0x178
     int32_t unknown5;                  //          380    0x17C
-} __attribute__((packed));             // TOTAL:   384    0x180
+} PACKED_END;             // TOTAL:   384    0x180
 
 
 struct FSDateTime
@@ -114,7 +116,7 @@ struct FSDateTime
     uint8_t day;
     uint8_t month;
     uint16_t year;
-} __attribute__((packed));
+} PACKED_END;
 
 
 struct FSEntry
@@ -130,7 +132,7 @@ struct FSEntry
     uint32_t unused2[7];    //          36     0x24
     char name[32];          //          64     0x40
     uint8_t unused3[416];   //          96     0x60
-} __attribute__((packed));  // TOTAL:   512    0x200
+} PACKED_END;  // TOTAL:   512    0x200
 
 
 enum FSEntryMode
@@ -152,7 +154,7 @@ struct FATEntry
 {
     uint32_t cluster: 24;
     uint32_t flag: 8;
-} __attribute__((packed));
+} PACKED_END;
 
 
 struct EntryInfo

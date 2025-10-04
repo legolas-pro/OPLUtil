@@ -23,6 +23,7 @@
 #include <OplPcTools/File.h>
 #include <OplPcTools/Library.h>
 #include <OplPcTools/UlConfigGameInstaller.h>
+#include <OplPcTools/CompilerCompatibility.h>
 
 using namespace OplPcTools;
 

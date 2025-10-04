@@ -20,29 +20,31 @@
 #include <QFile>
 #include <OplPcTools/BigEndian.h>
 #include <OplPcTools/NrgDeviceSource.h>
+#include <OplPcTools/CompilerCompatibility.h>
 
 #define INVALID_OFFSET (~(quint64)0)
 
 using namespace OplPcTools;
 
 namespace {
+PACKED_START
 
 struct Chunk
 {
     char id[4];
     BigEndian<quint32> size;
-} __attribute__((packed));
+} PACKED_END;
 
 struct Ner5
 {
     char id[4];
     BigEndian<quint64> offset_of_first_chunk;
-} __attribute__((packed));
+} PACKED_END;
 
 struct Daox
 {
     quint8 header[30];
-} __attribute__((packed));
+} PACKED_END;
 
 struct DaoxTrack
 {
@@ -53,7 +55,7 @@ struct DaoxTrack
     quint8 pre_gap[8];
     BigEndian<quint64> track_begin;
     BigEndian<quint64> track_end;
-} __attribute__((packed));
+} PACKED_END;
 
 } // namespace
 

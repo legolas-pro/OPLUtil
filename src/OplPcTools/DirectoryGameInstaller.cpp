@@ -21,6 +21,7 @@
 #include <OplPcTools/File.h>
 #include <OplPcTools/Exception.h>
 #include <OplPcTools/StandardDirectories.h>
+#include <OplPcTools/CompilerCompatibility.h>
 #include <QStorageInfo>
 #include <QThread>
 

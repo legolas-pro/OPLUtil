@@ -109,7 +109,7 @@ GameArtDownloaderTask * GameArtDownloader::downloadArts(const QString & _game_id
     };
     DownloadContext * context = new DownloadContext
     {
-        .task_count = _types.size(),
+        .task_count = static_cast<int>(_types.size()),
         .errors = QHash<GameArtType, QString>()
     };
     foreach(GameArtType type, _types)

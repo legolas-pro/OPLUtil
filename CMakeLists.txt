@@ -22,15 +22,21 @@ project("OPL PC Tools" LANGUAGES CXX)
 message("CMake version: " ${CMAKE_VERSION})
 if(CMAKE_COMPILER_IS_GNUCXX)
     message("GNU g++ version: " ${CMAKE_CXX_COMPILER_VERSION})
+elseif(MSVC)
+    message("MSVC version: " ${CMAKE_CXX_COMPILER_VERSION})
 else()
-    message(FATAL_ERROR "GNU g++ is required")
+    message(FATAL_ERROR "GNU g++ or MSVC is required")
 endif()
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 if(WIN32 AND CMAKE_BUILD_TYPE STREQUAL "Debug")
-    # Static linking for easy debugging
-    set(CMAKE_EXE_LINKER_FLAGS "-static-libgcc -static-libstdc++")
-    message("Static linking with GCC is enabled")
+    if(CMAKE_COMPILER_IS_GNUCXX)
+        # Static linking for easy debugging with GCC
+        set(CMAKE_EXE_LINKER_FLAGS "-static-libgcc -static-libstdc++")
+        message("Static linking with GCC is enabled")
+    elseif(MSVC)
+        message("MSVC debug build - using default linking")
+    endif()
 endif()
 
 set(OPT_EXE_NAME "oplpctools")
@@ -292,7 +298,16 @@ else()
     add_executable(${OPT_EXE_NAME} ${OPT_SRC} ${QM_FILES})
 endif()
 
-target_compile_options(${OPT_EXE_NAME} PRIVATE -Wall -Wextra -Wpedantic -Werror)
+if(CMAKE_COMPILER_IS_GNUCXX)
+    target_compile_options(${OPT_EXE_NAME} PRIVATE -Wall -Wextra -Wpedantic -Werror)
+elseif(MSVC)
+    target_compile_options(${OPT_EXE_NAME} PRIVATE /W3)
+    # Adicionar definições para suprimir warnings específicos do MSVC
+    target_compile_definitions(${OPT_EXE_NAME} PRIVATE
+        _CRT_SECURE_NO_WARNINGS
+        _CRT_NONSTDC_NO_WARNINGS
+    )
+endif()
 
 if(OPT_SANITYZER STREQUAL "ASAN")
     message(STATUS "Using ADDRESS sanitizer")

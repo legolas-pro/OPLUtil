@@ -19,12 +19,14 @@
 #include <QRegularExpression>
 #include <QFileInfo>
 #include <OplPcTools/Device.h>
+#include <OplPcTools/CompilerCompatibility.h>
 
 #define ISO9660_OFFSET 0x8000
 
 using namespace OplPcTools;
 
 namespace {
+PACKED_START
 
 template<typename IntType>
 struct LBInt
@@ -41,7 +43,7 @@ struct LBInt
 #endif
 
     }
-} __attribute__((packed));
+} PACKED_END;
 
 using LBInt16 = LBInt<qint16>;
 using LBInt32 = LBInt<qint32>;
@@ -55,7 +57,7 @@ struct DateTimeDR
     qint8 minute;
     qint8 second;
     qint8 timezone_offset;
-} __attribute__((packed));
+} PACKED_END;
 
 struct FileFlags
 {
@@ -82,7 +84,7 @@ struct FileRecord
     LBInt16 volume_sequence_number;
     qint8 filename_length;
     char filename[1];
-} __attribute__((packed));
+} PACKED_END;
 
 struct DateTimePVD
 {
@@ -94,7 +96,7 @@ struct DateTimePVD
     char second[2];
     char second_hundredths[2];
     qint8 timezone_offset;
-} __attribute__((packed));
+} PACKED_END;
 
 enum class VolumeDescriptorType : qint8
 {
@@ -109,12 +111,12 @@ struct BasicVolumeDescriptor
     VolumeDescriptorType type;
     char id[5];
     qint8 version;
-} __attribute__((packed));
+} PACKED_END;
 
 struct VolumeDescriptor : BasicVolumeDescriptor
 {
     qint8 data[2041];
-} __attribute__((packed));
+} PACKED_END;
 
 struct PrimaryVolumeDescriptor : BasicVolumeDescriptor
 {
@@ -148,7 +150,7 @@ struct PrimaryVolumeDescriptor : BasicVolumeDescriptor
     qint8 unused_4;
     qint8 application_data[512];
     qint8 unused_5[653];
-} __attribute__((packed));
+} PACKED_END;
 
 class Iso9660 final
 {

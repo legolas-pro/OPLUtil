@@ -21,6 +21,7 @@
 #include <OplPcTools/File.h>
 #include <OplPcTools/Settings.h>
 #include <OplPcTools/UlConfigGameStorage.h>
+#include <OplPcTools/CompilerCompatibility.h>
 
 #define MT_CD  0x12
 #define MT_DVD 0x14
@@ -29,6 +30,7 @@
 using namespace OplPcTools;
 
 namespace {
+PACKED_START
 
 const char g_image_prefix[] = "ul.";
 
@@ -40,7 +42,7 @@ struct RawConfigRecord
     quint8 parts;
     quint8 media;
     quint8 pad[15];
-} __attribute__((packed));
+} PACKED_END;
 
 RawConfigRecord::RawConfigRecord(const Game & _game)
 {
